@@ -23,7 +23,7 @@ By URL (Hackernoon blocks scrapers — may fail; use paste fallback if so):
 python -m seo_analyzer.cli analyze --url <link to the article>
 ```
 
-By pasted text (always works):
+By pasted text (always works). article.txt contains the body of the article:
 ```bash
 python -m seo_analyzer.cli analyze \
   --paste-file article.txt \
