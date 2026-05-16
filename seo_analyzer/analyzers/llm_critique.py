@@ -19,12 +19,12 @@ Return ONLY a valid JSON object matching this schema:
 
 {
   "title_appeal": {"score": <0-100>, "comment": "<one sentence>", "suggested_rewrite": "<optional alternative title or null>"},
-  "hook_strength": {"score": <0-100>, "comment": "<one sentence>"},
-  "narrative_flow": {"score": <0-100>, "comment": "<one sentence>"},
+  "hook_strength": {"score": <0-100>, "comment": "<one sentence>", "suggestion": "<what would make the hook more appealing? A couple of sentence"},
+  "narrative_flow": {"score": <0-100>, "comment": "<one sentence>", "suggestion": "<couple of sentence on how would you write it?>"},
   "top_3_fixes": ["<actionable fix 1>", "<fix 2>", "<fix 3>"]
 }
 
-Be honest. Do not pad. Do not output anything outside the JSON object."""
+Provide unbiased assessment. Do not pad. Do not output anything outside the JSON object."""
 
 
 class LLMCritiqueAnalyzer(Analyzer):
@@ -71,7 +71,8 @@ class LLMCritiqueAnalyzer(Analyzer):
             findings.append(Finding(
                 analyzer=self.name, severity=sev,
                 message=f"{key.replace('_', ' ').title()} ({s:.0f}/100): {section.get('comment', '')}",
-                suggestion=section.get("suggested_rewrite") if key == "title_appeal" else None,
+                suggestion=section.get("suggested_rewrite") if key == "title_appeal" else
+                section.get("suggestion") if key == "title_appeal" else None,
             ))
 
         for fix in data.get("top_3_fixes", []):
