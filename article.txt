@@ -1,0 +1,81 @@
+I test software used in operating rooms. Not metaphorically — the platform I work on is part of how surgeons train on robotic systems and how hospitals track clinical readiness. When something breaks in that environment, nobody gets a 500 error page. Critical records become inaccessible to the people who depend on them. A clinical user cannot access the data they need before a critical workflow. A clinical team loses visibility into something they were supposed to review.
+
+I have been doing this for over ten years. And honestly, the thing that surprises me most is not how different safety-critical QA is from regular software testing. It is how many of the problems are exactly the same — just with higher stakes attached.
+
+Here is what that environment actually taught me. The lesson is not about process or tooling. It is about what happens to an engineering culture when the cost of getting quality wrong becomes impossible to ignore — and why most teams only learn it the hard way.
+
+## The Model Was Broken Before Agile Arrived
+
+For most of my early career, QA worked like this: developers built something, threw it over a wall, and we tested it. If we found problems - and we always found problems - the schedule slipped and everyone was annoyed. The bugs that made it through were someone else's fault, depending on who you asked.
+
+Agile did not create this problem, but it made it impossible to ignore. When you compress a release cycle from three months to two weeks, you cannot also run a three-week regression suite. Something has to give. At most places I have seen, what gives is testing. Teams ship faster and hope for the best, and they call that maturity.
+
+The research on this is pretty clear - defects caught late cost orders of magnitude more to fix than ones caught early. I have seen this play out in real projects, and the number that sticks with me is not the 100x figure that gets cited everywhere. It is the human cost: the engineers working weekends, the release that goes out with a known issue because there was no time, the postmortem that concludes with "we need better QA" and then nothing changes.
+
+## Shifting Left Is Not a Methodology. It Is a Mindset.
+
+The QA industry loves the phrase "shift left." It has been written about so many times that it has almost lost its meaning. So let me say what it actually means in practice, from someone who has tried to do it in an organization that did not immediately want it.
+
+It means being in the room before anyone writes code. It means reading the requirement document and asking the product manager what happens when a user does the unexpected thing — not because you are being difficult, but because someone has to ask that question before the code exists, not after.
+
+The hardest version of this I ever had to navigate was explaining to a senior engineer why I needed to be involved in design reviews. He was polite about it, but his position was clear: QA finds bugs, design is not a bug. It took about six months of quietly surfacing design-level issues in testing — issues that cost real engineering time — before the conversation changed.
+
+That is how shift left actually happens. Not through a process change. Through demonstrating, repeatedly, that quality caught early is cheaper than quality caught late.
+
+The Three Amigos model — where a product owner, developer, and QA engineer review every story together before development begins — formalizes this. It is effective. But the format matters less than the underlying principle: quality thinking has to happen before the code does.
+
+## Automation Is an Investment, Not a Shortcut
+
+I want to push back slightly on how test automation gets talked about. The standard framing is that automation saves time. That is true eventually. But in my experience, the first six months of building an automation framework takes more time than manual testing did. You are building infrastructure. You are arguing about architecture. You are watching a senior engineer spend a week on a test helper utility that handles one edge case.
+
+The payoff comes later. And it is real — once a CI pipeline is healthy, you catch regressions in minutes that would have taken days to find manually. The release process gets calmer. Engineers stop dreading deployments quite as much.
+
+The test pyramid is a useful mental model here. Unit tests at the base — fast, developer-owned, cheap to run. Integration and API tests in the middle. End-to-end UI tests at the top, used sparingly, covering only the paths that matter most. Most teams I have seen build this upside down: lots of slow, brittle UI tests and almost no unit tests. Then they wonder why their CI pipeline takes four hours and breaks every time a button changes color.
+
+One rule I enforce on my team: every test failure blocks the build. No "known failures" that everyone ignores. Known failures are just failures with a tolerance attached, and tolerances grow.
+
+But automation only takes you as far as your test environment can reach. And that gap — between what you can automate and what production actually looks like — is where judgment takes over.
+
+## You Cannot Test Everything, So Stop Trying
+
+There is a version of QA leadership that sounds good in a conference talk: you test everything, you catch everything, you never ship uncertainty. That version does not exist in practice.
+
+A situation I navigate regularly involves software that needs to run correctly across multiple versions and operating systems. Non-production environments rarely mirror the full surface area of production. You cannot hold every configuration, every OS variant, every combination a real user might encounter. At some point you make a calculated call — here is what we tested, here is what we could not, here is our confidence level given that gap — and you ship.
+
+This is not unique to my domain. Any engineer who has tested payment systems, checkout kiosks, medical claims processing systems or other complex distributed platforms knows this reality. Production is always larger than your test environment. The question is never whether you are carrying residual risk. It is whether you are carrying it consciously and documenting it honestly.
+
+That discipline — knowing what you do not know, naming it clearly, and making a defensible decision anyway — is something I think the QA industry undervalues. We spend a lot of time talking about coverage metrics and automation rates. We spend much less time talking about how to make a good judgment call when the data runs out.
+
+In regulated software, this thinking is formalized through risk analysis — FMEA documents, traceability matrices that connect identified risks to specific tests. That rigor is valuable, and I have come to appreciate it even when it is time-consuming. But the underlying logic applies everywhere: not all failures are equal. A bug in your invoice PDF layout is not the same as a bug in your data access controls. They should not get the same testing attention.
+
+The question I ask about every feature is: what is the probability this breaks, and what is the cost if it does? High probability plus high impact means full automation coverage and dedicated exploratory testing. Low probability plus low impact means a smoke test and move on. Most things live somewhere in the middle, and that is where judgment comes in — which is why experienced QA engineers are not replaceable by checklists.
+
+## On AI in Testing: Useful, Overhyped, Not Magic
+
+I have been watching AI tools enter the QA space for the last few years with a mixture of genuine interest and professional skepticism.
+
+The self-healing test automation pitch is real. UI test scripts are brittle — a DOM change breaks dozens of tests that are not actually testing anything meaningful. Tools that can detect and adapt to those changes reduce a genuine maintenance burden. I have seen this work.
+
+The test case generation claims are more mixed. In theory, an AI that reads your user stories and suggests test cases sounds useful. In practice, the suggestions are often obvious — the cases an experienced tester would have written anyway — or they miss the domain-specific context that makes a test actually meaningful. In a regulated software context, an AI does not know that a particular data field has compliance significance. I do.
+
+My current position: AI tools in QA are genuinely useful for reducing mechanical work. They are not useful as a substitute for a tester who understands the system. In my experience, organizations that use AI to cut QA headcount rather than augment it tend to see that decision show up in production.
+
+## The Real Problem Is Almost Never Technical
+
+I have worked at organizations where QA was treated as a cost center, a compliance checkbox, a necessary inconvenience before the real work of shipping could happen. And I have worked at organizations where quality was genuinely shared — where a developer catching a bug in code review felt as valuable as a QA engineer catching it in testing.
+
+The difference between those environments is not process. It is not tooling. It is whether leadership actually believes that quality problems are expensive, and whether that belief is reflected in how time and resources get allocated.
+
+The most common symptom of a quality culture problem is the sprint retrospective where someone says "we need more time for testing" and everyone nods and nothing changes. The underlying issue is that the system rewards shipping over quality. Until that changes, no framework helps.
+
+That is the real lesson from a decade in high-stakes QA. The operating room context just stripped away every excuse to pretend otherwise. When the stakes are visible, the culture problems become visible too.
+
+This is the part of QA leadership that nobody's certification prepares you for.
+
+## What Ten Years Actually Taught Me
+
+The platforms I have worked on have gotten more complex every year. More integrations, more data, more regulatory surface area, more users whose work depends on the software functioning correctly.
+
+But the problem I keep solving is not a technical one. It is convincing teams and leadership alike that quality is not something that happens at the end of the sprint. It is something that either runs through every decision, or it does not run at all.
+
+High-stakes software does not create that problem. It just makes it impossible to explain away.

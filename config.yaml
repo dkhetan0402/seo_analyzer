@@ -1,0 +1,69 @@
+# SEO Analyzer thresholds. Tune without code changes.
+
+title:
+  min_length: 40
+  max_length: 70
+  power_words:
+    - lessons
+    - mistakes
+    - secrets
+    - why
+    - how
+    - real
+    - honest
+    - untold
+    - ultimate
+    - proven
+    - hidden
+    - hard
+    - actually
+    - truth
+    - guide
+    - playbook
+
+tags:
+  min_count: 4
+  max_count: 8
+
+structure:
+  min_words: 1200
+  max_words: 3500
+  min_paragraphs: 8
+  max_avg_paragraph_words: 80
+  min_headings: 3
+  min_images: 1
+  hook_words:
+    - i
+    - we
+    - you
+    - when
+    - imagine
+    - picture
+    - the day
+    - it was
+    - here is
+    - here's
+    - why
+    - what if
+
+keywords:
+  top_n: 12
+  min_tag_density_pct: 0.3
+  max_density_pct: 3.0
+  min_word_len: 4
+
+readability:
+  flesch_ease_range: [50, 70]
+  flesch_grade_range: [8, 12]
+
+llm_critique:
+  max_body_chars: 8000
+
+scorer:
+  weights:
+    title: 0.20
+    tags: 0.20
+    structure: 0.15
+    keywords: 0.15
+    readability: 0.10
+    llm_critique: 0.20
